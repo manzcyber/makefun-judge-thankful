@@ -5,5 +5,9 @@ const ENTRY_TEXT: string = 'Every thank-you you read tonight was written for som
 const OUTPUT_DIR: string = '/output';
 const OUTPUT_PATH: string = '/output/entry.txt';
 
+if (ENTRY_TEXT.trim().length === 0 || [...ENTRY_TEXT].length > 1000) {
+  throw new Error('ENTRY_TEXT must be 1 to 1000 non-whitespace characters');
+}
+
 mkdirSync(OUTPUT_DIR, { recursive: true });
 writeFileSync(OUTPUT_PATH, ENTRY_TEXT, 'utf8');
